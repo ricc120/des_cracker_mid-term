@@ -9,3 +9,7 @@ build/
 *.exe
 *.out
 *.o
+
+# Dataset e archivi
+rockyou.txt
+*.tar.gz
