@@ -6,5 +6,5 @@
 #define DES_CRACKER_MID_TERM_SEQUENTIAL_ALGORITHM_H
 #pragma once
 
-void sequential_algorithm();
+double sequential_algorithm(const std::vector<std::string>& dictionary, std::size_t length);
 #endif //DES_CRACKER_MID_TERM_SEQUENTIAL_ALGORITHM_H
