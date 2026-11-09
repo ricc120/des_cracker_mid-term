@@ -12,10 +12,12 @@ if(SANITIZE)
     add_link_options(-fsanitize=${SANITIZE})
     add_link_options(-fuse-ld=lld)
 endif()
-
+add_compile_options(-O3 -march=native)
 add_executable(des-cracker main.cpp
         "sequential_algorithm.cpp"
-        "sequential_algorithm .h")
+        "sequential_algorithm .h"
+        "parallel_algorithm.cpp"
+        "parallel_algorithm.h")
 
 # Link OpenMP and libcrypt
 target_link_libraries(des-cracker PRIVATE OpenMP::OpenMP_CXX crypt)

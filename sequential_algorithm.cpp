@@ -19,7 +19,7 @@ double sequential_algorithm(const std::vector<std::string>& dictionary, std::siz
 
     // crypt_r needs struct pointer of the local data to avoid race conditions
     std::string target_hash_str = crypt_r(password, salt, &data);
-    char* target_hash = crypt_r(password, salt, &data);
+    const char* target_hash = target_hash_str.c_str();
 
     double start_time = omp_get_wtime(); // Sequential program's time started here
 
