@@ -2,6 +2,8 @@
 // Created by ricca on 07/11/2026.
 //
 #include <cstring>
+#include <iostream>
+#include <ostream>
 #include <string>
 #include <vector>
 #include "omp.h"
@@ -52,6 +54,7 @@ double parallel_algorithm(const std::vector<std::string>& dictionary, std::size_
                     if (!found) {
                         found = true;
                         cracked_password = dictionary[i];
+                        // std::cout << "Predicted hash " << predicted_hash << " Actual hash " << target_hash<< std::endl;
 
                     }
                 }

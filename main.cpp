@@ -5,17 +5,19 @@
 #include <cmath>
 #include <fstream>
 #include <string>
+#include <omp.h>
 #include "sequential_algorithm .h"
 #include "parallel_algorithm.h"
 
 constexpr int iterator = 7; // Number of iterations to report metrics.
 
 int main() {
-    std::vector<double> results;
     std::vector<std::string> dictionary;
     std::string temp;
+    std::vector<double> results;
+    // TODO: implement weak scaling
     std::vector<size_t> params = {1000000 , 7000000, 14000000}; // Iterator in dictionary vector
-    std::vector threads = {1, 2, 4, 8, 16, 32};
+    std::vector threads = {1, 2, 4, 8, 10, 12, 16, 32}; // Physical core limit: 10 & logic thread limit: 12
 
     // Initialization of input stream with as rockyou.txt file
     std::ifstream file("rockyou.txt");
@@ -26,19 +28,24 @@ int main() {
     }
 
     // std::getline function  needs stream input not string "rockyou.txt"
+    double preprocessing_start_time = omp_get_wtime();
     while (std::getline(file, temp)) {
         dictionary.push_back(temp);
     }
+    double preprocessing_end_time = omp_get_wtime();
     file.close();
-    std::cout << "Loading completed. Password read: " << dictionary.size() << std::endl;
+    std::cout << "Loading completed. Password read: " << dictionary.size()
+              << " - Preprocessing time: " <<  preprocessing_end_time - preprocessing_start_time
+              << "s" << std::endl;
+
+    std::ofstream csv_file("benchmark_results.csv");
+    csv_file << "Target,Threads,Mean,Min,Max,StDev\n";
 
     for (size_t param: params) {
-        std::cout << "Test Target:  " << param << std::endl;
         results.clear();
+        std::cout << "Test Target:  " << param << std::endl;
         for (int t: threads) {
-            std::cout << "Number of thread:  " << t << std::endl;
             results.clear();
-
             for (int i = 0; i < iterator; i++) {
                 double time_i = parallel_algorithm(dictionary, param, t);
                 if (i >= 2) { // The first two round are used for warm up
@@ -52,14 +59,16 @@ int main() {
             double sq_sum = std::inner_product(results.begin(), results.end(), results.begin(), 0.0);
             double stdev = std::sqrt(sq_sum / results.size() - mean * mean);
 
-            std::cout << " Mean = " << mean << std::endl;
-            std::cout << " Max = " << max << std::endl;
-            std::cout << " Min = " << min << std::endl;
-            std::cout << " StDev = " << stdev << std::endl;
+            std::cout << "Threads: " << t
+                      << " | Mean:  " << mean
+                      << " | StDev: " << stdev << std::endl;
 
+            csv_file << param << "," << t << "," << mean << "," << min << "," << max << "," << stdev << std::endl;
+            csv_file.flush();
         }
-
     }
+
+    csv_file.close();
     return 0;
 }
 
