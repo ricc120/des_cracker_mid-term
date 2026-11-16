@@ -3,7 +3,6 @@
 //
 #include <cstring>
 #include <iostream>
-#include <ostream>
 #include <string>
 #include <vector>
 #include "omp.h"
@@ -32,7 +31,7 @@ double parallel_algorithm(const std::vector<std::string>& dictionary, std::size_
         struct crypt_data attack_data; // Automatically made private variable inside parallel region
         attack_data.initialized = 0;
 
-        #pragma omp for schedule(dynamic, 1000)
+        #pragma omp for schedule(dynamic, 1000) //TODO: try different chunks and type of scheduling e.g runtime
         for (size_t i = 0; i < dictionary.size(); i++) {
             bool local_found;
             #pragma omp atomic read
