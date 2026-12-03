@@ -15,7 +15,7 @@ endif()
 add_compile_options(-O3 -march=native)
 add_executable(des-cracker main.cpp
         "sequential_algorithm.cpp"
-        "sequential_algorithm .h"
+        "sequential_algorithm.h"
         "parallel_algorithm.cpp"
         "parallel_algorithm.h")
 

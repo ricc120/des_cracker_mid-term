@@ -57,9 +57,8 @@ double parallel_algorithm(const std::vector<std::string>& dictionary, std::size_
                 }
             }
         }
-
     }
 
     double end_time = omp_get_wtime();
-    return end_time-start_time;
+    return end_time - start_time;
 }
