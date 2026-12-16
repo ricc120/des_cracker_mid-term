@@ -8,7 +8,6 @@
 #include <omp.h>
 #include "sequential_algorithm.h"
 #include "parallel_algorithm.h"
-// TODO: Try the execution of the program using Sanitizer. It's possible to generate flame graph here?
 constexpr int iterator = 7; // Number of iterations to report metrics.
 constexpr size_t weak_base_workload = 400000;
 
