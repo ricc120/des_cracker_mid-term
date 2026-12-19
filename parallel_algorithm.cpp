@@ -51,8 +51,9 @@ double parallel_algorithm(const std::vector<std::string>& dictionary, std::size_
                 #pragma omp critical
                 {
                     if (!found) {
-                        found = true;
                         cracked_password = dictionary[i];
+                        #pragma omp atomic write
+                        found = true;
                     }
                 }
             }

@@ -11,8 +11,9 @@ if(SANITIZE)
     add_compile_options(-fsanitize=${SANITIZE} -g -O1 -fno-omit-frame-pointer)
     add_link_options(-fsanitize=${SANITIZE})
     add_link_options(-fuse-ld=lld)
+else()
+    add_compile_options(-O3 -march=native)
 endif()
-add_compile_options(-O3 -march=native)
 add_executable(des-cracker main.cpp
         "sequential_algorithm.cpp"
         "sequential_algorithm.h"
